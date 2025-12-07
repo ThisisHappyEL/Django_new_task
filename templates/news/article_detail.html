@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="card">
+        <h1>{{ article.title }}</h1>
+        <div class="meta">
+            Опубликовано: {{ article.created_at }} <br>
+            Автор: {{ article.author }}
+        </div>
+        <hr>
+        <div class="content">
+            {{ article.content|linebreaks }}
+        </div>
+        <br>
+        <a href="{% url 'article_list' %}" class="btn" style="background: #6c757d;">&larr; Назад к списку</a>
+    </div>
+{% endblock %}

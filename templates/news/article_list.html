@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <!-- Форма поиска -->
+    <div class="card">
+        <form method="get">
+            <input type="text" name="q" placeholder="Поиск по заголовку..." value="{{ request.GET.q }}">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <!-- Список новостей -->
+    {% for article in articles %}
+        <div class="card">
+            <h2>{{ article.title }}</h2>
+            <div class="meta">Автор: {{ article.author }} | {{ article.created_at|date:"d.m.Y H:i" }}</div>
+            <p>{{ article.content|truncatewords:30 }}</p> <!-- Обрезаем текст до 30 слов -->
+            <a href="{% url 'article_detail' article.pk %}" class="btn">Читать далее</a>
+        </div>
+    {% empty %}
+        <p>Новостей пока нет или ничего не найдено.</p>
+    {% endfor %}
+{% endblock %}
